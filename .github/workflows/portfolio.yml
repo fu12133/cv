@@ -15,12 +15,14 @@ on:
           - ubuntu-24.04-arm
           - ubuntu-24.04
           - ubuntu-slim
+          - macos-15
+          - windows-latest
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: portfolio-pages
+  group: ${{ inputs.runner == 'macos-15' && 'portfolio-pages-macos' || inputs.runner == 'windows-latest' && 'portfolio-pages-windows' || 'portfolio-pages' }}
   cancel-in-progress: true
 jobs:
   publish:
@@ -35,7 +37,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Stage public portfolio assets
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p site/assets
           cp index.html site/
           cp assets/bill-chen.webp assets/share.jpg assets/lesson.jpg assets/training.mp4 assets/jetbrains-mono.woff2 assets/manrope.woff2 site/assets/
