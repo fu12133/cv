@@ -1,0 +1,44 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: GitHub hosted runner
+        type: choice
+        default: ubuntu-24.04-arm
+        options:
+          - ubuntu-24.04-arm
+          - ubuntu-24.04
+          - ubuntu-slim
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Stage public portfolio assets
+        run: |
+          mkdir -p site/assets
+          cp index.html site/
+          cp assets/bill-chen.webp assets/share.jpg assets/lesson.jpg assets/training.mp4 assets/jetbrains-mono.woff2 assets/manrope.woff2 site/assets/
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: site
+      - name: Publish to GitHub Pages
+        id: release
+        uses: actions/deploy-pages@v5.0.1
