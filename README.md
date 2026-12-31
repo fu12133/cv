@@ -21,10 +21,11 @@ The demos use sample data. You can pause a walkthrough or try the workflow yours
 | Project | What I did | Outcome |
 | --- | --- | --- |
 | Hotel finance | Connected five systems, made audit results traceable and automated UI and API regression tests. | Web and mobile reporting went live in **35 working days**. |
-| Bilingual sales assistant | Worked with sales on trusted sources, bilingual tests and decisions requiring human approval. | **172 of 200** answers were correct. Only 14 of 26 discount answers passed, so I recommended keeping discount approval with a sales lead. |
+| [Sales AI](https://fu12133.github.io/cv/#flagship/sales) | I worked with sales to define trusted sources and recommended that a sales lead retain approval authority. | **86% overall accuracy** hid **53.8% on discounts**. Discount questions accounted for 13% of tests and 43% of errors. |
+| [Robot operations](https://fu12133.github.io/cv/#flagship/fleet) | I defined 15+ metrics with operators and led the Power BI build to trace repeated failures across 300+ active bots. | Daily reporting fell from **two hours to five minutes**, a reduction of about 96%. |
 | Insurance workflow redesign | Reviewed underwriting, claims, policy issuance and onboarding with process owners. | **300+ workflows** reviewed and redesigned in two months. |
-| Fraud operations | Restarted a stalled project by rebuilding the process documentation and testing against current systems with analysts and IT. | The team launched its first robot after a **two-year pause**. |
-| Mortgage annual review | Secured funding and led the integration of machine learning with RPA to read scanned documents. | About 60,000 hours saved per year, equivalent to an estimated **$1.5M** in annual capacity. |
+| [Fraud operations](https://fu12133.github.io/cv/#flagship/fraud) | I brought analysts, IT and compliance back together, fixed data compatibility issues and led development and testing. | We launched the team’s **first bot** after a **two-year pause**. Analysts could run the checks independently. |
+| [Mortgage annual review](https://fu12133.github.io/cv/#flagship) | I proposed machine learning for scanned documents, secured funding and led the integration with the existing RPA workflow. | About **60,000 hours saved per year**, equivalent to an estimated **$1.5M** in annual capacity at $25/hour. |
 
 I value capacity at $50,000 per full-time role and 2,000 working hours per year. The mortgage estimate and the wider portfolio figure may overlap. I keep them separate. Actual cash savings depend on staffing and operating costs.
 
