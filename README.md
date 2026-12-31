@@ -2,13 +2,15 @@
 
 # Bill Chen
 
-**[Open my interactive CV](https://fu12133.github.io/cv/)** · [21 projects](#project-library) · [Offline CV](https://github.com/fu12133/cv/raw/refs/heads/main/Bill-Chen-CV.zip) · [LinkedIn](https://www.linkedin.com/in/bill-chen-a4b412101/) · [Technical lab](https://github.com/fu12133/ai-cs-fde) · [Credentials](https://www.credly.com/users/chen-guang-fu)
+**[Open my interactive CV](https://fu12133.github.io/cv/#overview)** · [One-page PDF](https://fu12133.github.io/cv/assets/Bill-Chen-CV.pdf) · [21 projects](#project-library) · [Offline CV](https://github.com/fu12133/cv/raw/refs/heads/main/Bill-Chen-CV.zip) · [LinkedIn](https://www.linkedin.com/in/bill-chen-a4b412101/) · [Technical lab](https://github.com/fu12133/ai-cs-fde) · [Credentials](https://www.credly.com/users/chen-guang-fu)
 
 In seven years, I went from learning to code to leading 5+ regional automation teams at HSBC. As Automation Service Lead, I worked across mortgages, collections and fraud. I introduced a skills matrix, targeted training and a shared delivery board. On-time delivery rose from **70% to 95%**.
 
 My teams delivered **15+ cross-border projects** and freed capacity equivalent to **50+ full-time roles**. At $50,000 per role per year, that represents an estimated **$2.5M+ in annual capacity**.
 
 Since 2024, I’ve worked directly with frontline teams on forward deployed engineering projects. I follow one case from start to finish, find where the process breaks, build a fix with the team and train the people who will run it.
+
+[Leadership](https://fu12133.github.io/cv/#leadership) · [Flagship projects](https://fu12133.github.io/cv/#flagship) · [M1–M12 delivery](https://fu12133.github.io/cv/#method) · [Engineering deep dive](https://fu12133.github.io/cv/#technical)
 
 ## Selected projects
 
