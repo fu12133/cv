@@ -2,7 +2,7 @@
 
 # Bill Chen
 
-**[Explore 21 projects](#project-library)** · **[Download my interactive CV](https://github.com/fu12133/cv/raw/refs/heads/main/Bill-Chen-CV.zip)** · [LinkedIn](https://www.linkedin.com/in/bill-chen-a4b412101/) · [Technical lab](https://github.com/fu12133/ai-cs-fde) · [Credentials](https://www.credly.com/users/chen-guang-fu)
+**[Open my interactive CV](https://fu12133.github.io/cv/)** · [21 projects](#project-library) · [Offline CV](https://github.com/fu12133/cv/raw/refs/heads/main/Bill-Chen-CV.zip) · [LinkedIn](https://www.linkedin.com/in/bill-chen-a4b412101/) · [Technical lab](https://github.com/fu12133/ai-cs-fde) · [Credentials](https://www.credly.com/users/chen-guang-fu)
 
 In seven years, I went from learning to code to leading 5+ regional automation teams at HSBC. As Automation Service Lead, I worked across mortgages, collections and fraud. I introduced a skills matrix, targeted training and a shared delivery board. On-time delivery rose from **70% to 95%**.
 
@@ -11,6 +11,10 @@ My teams delivered **15+ cross-border projects** and freed capacity equivalent t
 Since 2024, I’ve worked directly with frontline teams on forward deployed engineering projects. I follow one case from start to finish, find where the process breaks, build a fix with the team and train the people who will run it.
 
 ## Selected projects
+
+**15-second demos** · [Mortgage review](https://fu12133.github.io/cv/#mortgage/demo) · [Hotel audit](https://fu12133.github.io/cv/#hotel/demo) · [Bilingual sales assistant](https://fu12133.github.io/cv/#sales/demo)
+
+The demos use sample data. You can pause a walkthrough or try the workflow yourself.
 
 | Project | What I did | Outcome |
 | --- | --- | --- |
