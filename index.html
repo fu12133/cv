@@ -1185,6 +1185,42 @@ html{--foot:76px;--head:70px}
  .methodGrid{margin-top:12px}
  #method .modules button{padding-block:6px}
 }
+
+/* Shared project dates and direction, including the compact phone gallery. */
+.project-heading,#dateOrder,.project-date{display:flex;align-items:center}
+.project-heading{gap:clamp(12px,1.6vw,25px)}
+#dateOrder{gap:6px;padding:7px 10px;font:650 12px/1.4 var(--font);border:1px solid #31465a;border-radius:8px;background:#101f2f;color:#cbdfed;white-space:nowrap}
+#dateOrder .ico{width:15px;height:15px;color:var(--mint)}
+#dateOrder:hover,#dateOrder:focus-visible{color:var(--mint);border-color:#469785}
+.project-date{position:absolute;top:13px;left:14px;gap:8px;padding:5px 8px;border-radius:6px;background:#0e1a2aeb;font:500 11.5px/1.45 var(--mono);color:#e1edfa;white-space:nowrap}
+.project-date time{font:inherit;color:inherit}
+.project-date span{font:600 11px/1.25 var(--font);color:#b2c7da;padding-left:8px;border-left:1px solid #496075}
+#detail .caseTools .scope span{display:inline}
+@media screen and (max-width:1120px){
+ .project-date{font-size:10.5px;left:7px;gap:6px;padding-inline:6px}
+ .project-date span{font-size:10px;padding-left:6px}
+ #cards .quick-play{right:8px;padding-inline:8px}
+ .lineup .filters button{padding-inline:10px}
+}
+@media screen and (min-width:761px) and (max-width:960px){
+ .project-date{left:4px;gap:5px}
+ .project-date span{font-size:9.5px;padding-left:5px}
+ #cards .quick-play{right:5px;padding-inline:6px;font-size:10px}
+ .lineup .filters button{padding-inline:7px;font-size:12px}
+}
+@media screen and (max-width:760px){
+ .project-heading{width:100%;justify-content:space-between}
+ #dateOrder{padding:6px 9px;font-size:11px}
+ #cards .quick-play{right:auto}
+ .lineup .filters button{padding-inline:6px}
+ .project-date{position:static;background:transparent;line-height:1.25;padding:0;margin:0 0 3px;font-size:10.5px}
+ #cards .txt{padding-block:9px 7px}
+ #cards .txt .kicker{display:block;line-height:1.2}
+ #cards .txt strong{margin:4px 0}
+ #cards .cardTech{padding-block:6px}
+ .caseTools .scope{letter-spacing:0}
+}
+@media print{#dateOrder{display:none}.project-date{position:static}}
 </style></head>
 <body>
 <header class="bar"><div class="wrap nav">
@@ -1202,7 +1238,7 @@ html{--foot:76px;--head:70px}
 <div class="wrap metrics" id="metrics"></div></section>
 <section class="wrap section" id="experience"></section>
 <section class="wrap section" id="impact"></section>
-<section class="wrap section" id="projects"><div class="lineup"><h2 id="projectTitle"></h2><div class="filters" id="filters"></div></div><div id="cards"></div><div class="more" id="more"></div></section>
+<section class="wrap section" id="projects"><div class="lineup"><div class="project-heading"><h2 id="projectTitle"></h2><button type="button" id="dateOrder" aria-controls="cards"></button></div><div class="filters" id="filters"></div></div><div id="cards"></div><div class="more" id="more"></div></section>
 
 <section class="wrap section" id="method"></section>
 <section class="wrap section" id="teaching"><div id="trainingCopy"></div><div class="film"><video id="lesson" playsinline preload="none" poster="assets/lesson.jpg" controls src="assets/training.mp4"></video></div></section>
@@ -1214,6 +1250,24 @@ html{--foot:76px;--head:70px}
 <dialog id="estimate" aria-labelledby="estimateTitle"></dialog>
 <noscript>Enable JavaScript to view this interactive CV. Bill Chen, Automation Service Lead, Guangzhou. guangfubill@gmail.com</noscript>
 <script> 'use strict';
+const timeline={
+  "hotel":     {"end":"2026-12", "label":"Dec 2026 · Audit sample|2026.12 · 审计样例"},
+  "returns":   {"end":"2026-12", "label":"Dec 2026 · Lab release|2026.12 · 实训发布"},
+  "sales":     {"end":"2026-11", "label":"Nov 2026 · Evaluation|2026.11 · 验收评测"},
+  "discovery": {"end":"2026-07", "label":"Jul 2026 · Needs analysis|2026.07 · 需求分析"},
+  "program":   {"end":"2026-05", "start":"2024-05", "label":"2024–26 · HSBC role|2024–26 · 任职期间"},
+  "capture":   {"end":"2026-05", "start":"2024-05", "label":"2024–26 · HSBC role|2024–26 · 任职期间"},
+  "fleet":     {"end":"2025-08", "start":"2025-06", "label":"Jun–Aug 2025|2025.06–08"},
+  "insurance": {"end":"2025-06", "start":"2025-04", "label":"Apr–Jun 2025|2025.04–06"},
+  "contract":  {"end":"2025-06", "start":"2025-03", "label":"Mar–Jun 2025|2025.03–06"},
+  "fraud":     {"end":"2025-06", "start":"2025-01", "label":"Jan–Jun 2025|2025.01–06"},
+  "audit":     {"end":"2024-12", "start":"2024-09", "label":"Sep–Dec 2024|2024.09–12"},
+  "verify":    {"end":"2024-09", "start":"2024-04", "label":"Apr–Sep 2024|2024.04–09"},
+  "mortgage":  {"end":"2024-06", "start":"2024-01", "label":"Jan–Jun 2024|2024.01–06"},
+  "blue":      {"end":"2021-08", "start":"2019-10", "label":"2019–21 · HSBC role|2019–21 · 任职期间"},
+  "cross":null, "build":null, "ap":null, "supply":null, "coe":null, "telecom":null, "training":null
+}
+;
 const work=[];
 function add(meta,title,sub,challenge,action,result,route,tools,example=''){
  const [id,group,art,color,scope,model]=meta.split(' ');
@@ -2117,8 +2171,26 @@ let zh=false,filter='all',galleryIndex=0,activeM=0,salary=50000,hours=2000,curre
 const l=s=>s.split('|')[zh?1:0]||s.split('|')[0],t=(a,b)=>zh?b:a, inject=(e,str)=>$(e).innerHTML=str;
 const cats={all:'All projects|全部项目',bank:'Banking|银行与保险',ai:'Applied AI|企业 AI',industry:'Industry|行业交付',learning:'Training|培训实战'};
 const scopes={delivery:'In production|已上线',evaluation:'Evaluation|效果评测',pilot:'Pilot|试点',design:'Solution design|方案设计',prototype:'Prototype|原型验证',program:'Programme|项目组合',learning:'Workshop|工作坊',lab:'Teaching lab|教学模拟'};
-const ids=['mortgage','hotel','sales','fraud','insurance','fleet','contract','verify','audit','discovery','program','capture','cross','blue','build','ap','supply','coe','telecom','training','returns'];
-work.sort((x,y)=>ids.indexOf(x.id)-ids.indexOf(y.id));
+let newestFirst=true;
+const projectRank=Object.keys(timeline);
+function sortProjects(){
+ work.sort((a,b)=>{
+  const x=timeline[a.id],y=timeline[b.id];
+  if(!!x!==!!y)return x?-1:1;
+  if(x&&y){
+   const order=x.end.localeCompare(y.end)||(x.start||x.end).localeCompare(y.start||y.end);
+   if(order)return newestFirst?-order:order;
+  }
+  return projectRank.indexOf(a.id)-projectRank.indexOf(b.id);
+ });
+}
+sortProjects();
+function projectStamp(id){
+ const period=timeline[id];
+ if(!period)return '';
+ const [date,kind]=l(period.label).split(' · ');
+ return `<span class="project-date"><time datetime="${period.end}">${date}</time>${kind?`<span>${kind}</span>`:''}</span>`;
+}
 const byId=id=>work.find(p=>p.id===id);
 const filtered=()=>work.filter(p=>filter==='all'||p.group===filter||filter==='ai'&&['verify','contract','mortgage'].includes(p.id));
 function value(k){return ({portfolio:50*salary,annual:60000*salary/hours,service:30*salary,bots:20*salary,report:115/60*salary/hours,document:25/60*salary/hours})[k]}
@@ -2149,8 +2221,12 @@ function home(){
 function catalog(){
  let arr=filtered();galleryIndex=Math.max(0,Math.min(galleryIndex,Math.ceil(arr.length/3)-1));
  inject('#projectTitle',l('Projects|项目作品')+`<sup>${arr.length}</sup>`);
+ const sorter=$('#dateOrder');
+ sorter.dataset.order=newestFirst?'desc':'asc';
+ sorter.title=l(newestFirst?'Show oldest first|切换到最早在前':'Show newest first|切换到最新在前');
+ sorter.innerHTML=icon(newestFirst?'down':'up')+l(newestFirst?'Newest first|最新在前':'Oldest first|最早在前');
  inject('#filters',Object.entries(cats).map(([key,name])=>`<button data-filter="${key}" aria-pressed="${key===filter}">${l(name)}</button>`).join(''));
- inject('#cards',arr.slice(galleryIndex*3,galleryIndex*3+3).map(p=>`<div class="project-cover" style="--ac:${p.color}"><button class="card" data-id="${p.id}" aria-haspopup="dialog"><div class="drawing">${caseArt(p.art,p.color)}</div><div class="txt"><span class="kicker">${l(cats[p.group])} &nbsp;/&nbsp; ${l(scopes[p.scope])}</span><strong>${l(p.title)}</strong><span class="cardRole">${roleFor(p.id)}</span><small>${l(p.sub)}</small>${p.model?`<span class="worth">${valueLabel(p.model)}</span>`:''}</div><div class="cardTech"><span>${p.tools.split(',').slice(0,3).join(' · ')}</span>${icon('flow')}</div></button><button class="quick-play" data-film="${p.id}" aria-label="${l('Play 15-second demo|播放 15 秒演示')} · ${l(p.title)}">${icon('play')}${l('15s|15 秒')}</button></div>`).join(''));
+ inject('#cards',arr.slice(galleryIndex*3,galleryIndex*3+3).map(p=>`<div class="project-cover" style="--ac:${p.color}"><button class="card" data-id="${p.id}" aria-haspopup="dialog"><div class="drawing">${caseArt(p.art,p.color)}</div><div class="txt">${projectStamp(p.id)}<span class="kicker">${l(cats[p.group])} &nbsp;/&nbsp; ${l(scopes[p.scope])}</span><strong>${l(p.title)}</strong><span class="cardRole">${roleFor(p.id)}</span><small>${l(p.sub)}</small>${p.model?`<span class="worth">${valueLabel(p.model)}</span>`:''}</div><div class="cardTech"><span>${p.tools.split(',').slice(0,3).join(' · ')}</span>${icon('flow')}</div></button><button class="quick-play" data-film="${p.id}" aria-label="${l('Play 15-second demo|播放 15 秒演示')} · ${l(p.title)}">${icon('play')}${l('15s|15 秒')}</button></div>`).join(''));
  drawGalleryPager(arr);
 }
 function experience(){
@@ -2248,8 +2324,12 @@ function openCase(id){
  let p=byId(id);if(!p)return;
  if(!dlg.open)firstAnchor='#'+chapters[pageIndex][0];
  current=p;const arr=filtered().includes(p)?filtered():work;
+ if(firstAnchor==='#projects'&&arr===work&&filter!=='all'){filter='all';catalog()}
+ if(firstAnchor==='#projects'&&galleryIndex!==Math.floor(arr.indexOf(p)/3)){
+  galleryIndex=Math.floor(arr.indexOf(p)/3);catalog();
+ }
  $('#lesson').pause();dlg.style.setProperty('--ac',p.color);
- dlg.innerHTML=`<div class="caseTools"><div class="scope">${l(cats[p.group])} <i>/</i> ${l(scopes[p.scope])}${timings[id]?`<i>/</i><span>${l(timings[id])}</span>`:''}</div>
+ dlg.innerHTML=`<div class="caseTools"><div class="scope">${l(cats[p.group])} <i>/</i> ${l(scopes[p.scope])}${timeline[id]?`<i>/</i><span>${l(timeline[id].label)}</span>`:''}</div>
  <div class="controls"><button class="caseLanguage" data-case-lang>${icon('globe')}${t('中文','EN')}</button><button data-step="-1" class="iconbtn" aria-label="${l('Previous|上一个')}">${icon('left')}</button><span class="which">${arr.indexOf(p)+1} / ${arr.length}</span><button class="iconbtn" data-step="1" aria-label="${l('Next project|下一个')}">${icon('right')}</button>${closeBtn()}</div></div>
  <div class="caseHead"><div class="caseKey"><h2 id="caseTitle">${l(p.title)}</h2><div class="owner">${icon('work')}<b>${roleFor(id)}</b><span>${l(blueprints[id].role).includes('·')?l(blueprints[id].role).split('·').pop().trim():l(blueprints[id].role)}</span></div>${tags(p.tools)}</div>
  <div id="impactBox">${impactBox(p)}</div></div>
@@ -3368,7 +3448,7 @@ function followLocation(first=false){
  const key=location.hash.slice(1).split('/')[0],isProject=!!byId(key);
  if(!isProject&&dlg.open)dlg.close();
  if(isProject){
-  filter='all';galleryIndex=Math.max(0,Math.floor(ids.indexOf(key)/3));catalog();
+  filter='all';galleryIndex=Math.max(0,Math.floor(work.indexOf(byId(key))/3));catalog();
  }
  turnTo(isProject?pageNo('projects'):Math.max(0,pageNo(key)),false,!first);
  if(isProject)projectFromLink();
@@ -7333,7 +7413,6 @@ three/build/three.module.js:
 */
 ;
 const dlg=$('#detail'),calc=$('#estimate');
-const timings={insurance:'Apr – Jun 2025|2025.04 至 06',fleet:'Jun – Aug 2025|2025.06 至 08',contract:'Mar – Jun 2025|2025.03 至 06',mortgage:'Jan – Jun 2024|2024.01 至 06',audit:'Sep – Dec 2024|2024.09 至 12',verify:'Apr – Sep 2024|2024.04 至 09',fraud:'2025'};
 function closeBtn(){return `<button data-close class="iconbtn" aria-label="${l('Close|关闭')}">${icon('close')}</button>`}
 function stopPage(){if(dlg.open||calc.open)window.cvArt?.pause();else renderArt();if(show)kickShow();document.documentElement.classList.toggle('frozen',dlg.open||calc.open)}
 function showProject(id){openCase(id)}
@@ -7384,6 +7463,9 @@ function onClick(e){
  if(a.id!=='hamburger')menu(false);
  if(a.id==='lang'){zh=!zh;home()}
  else if(a.id==='hamburger')menu(!$('#nav').classList.contains('show'));
+ else if(a.id==='dateOrder'){
+  newestFirst=!newestFirst;sortProjects();galleryIndex=0;catalog();
+ }
  else if(d.filter){filter=d.filter;galleryIndex=0;catalog();document.querySelector('[data-filter="'+filter+'"]').focus({preventScroll:true})}
  else if(d.gallery!=null)turnGallery(+d.gallery);
  else if(d.id)showProject(d.id);
